@@ -1,0 +1,10 @@
+CreateWorkItem:
+  parentMappings:
+    - clientName: 'Stacks'
+      terraform: 'TBC'
+      github: 'TBC'
+      digicert: 'TBC'
+      azure/azure_devops: 'TBC'
+      azure/azure_kubernetes_service: 'TBC'
+      azure/azure_application_gateway: 'TBC'
+      aws/aws_elastic_kubernetes_service: 'TBC'

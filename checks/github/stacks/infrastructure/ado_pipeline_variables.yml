@@ -1,0 +1,5 @@
+variables:
+  - name: skip_until
+    value: '11/02/2025 00:00'
+  - name: pester_variant_name
+    value: 'sre'

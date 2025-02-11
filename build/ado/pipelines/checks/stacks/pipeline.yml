@@ -1,0 +1,395 @@
+name: '$(Date:yyyy.MM.dd)$(Rev:.r)'
+
+schedules:
+  - cron: "0 07 * * 1-5"
+    displayName: "Weekdays 07:00 (UTC)"
+    branches:
+      include:
+        - main
+    always: true
+
+trigger: none
+
+parameters:
+  - name: cdm_stages
+    displayName: 'CDM Stages and Jobs'
+    type: object
+    default:
+
+      - name: general
+        displayName: 'General'
+        dependsOn: ['build']
+        condition:
+        variableGroups:
+          - github-creds
+        variableTemplates:
+        variables:
+        jobs:
+
+          - name: terraform
+            displayName: 'Terraform'
+            dependsOn: []
+            condition:
+            variableGroups:
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'terraform'
+              cdmVariables:
+              ADOVariables:
+
+          - name: github_stacks_java
+            displayName: 'GitHub Stacks Java'
+            dependsOn: []
+            condition:
+            variableGroups:
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'github'
+              checkVariantName: 'stacks/java'
+              cdmVariables:
+                GITHUB_TOKEN: $(GITHUB_TOKEN)
+              ADOVariables:
+
+          - name: github_stacks_cli
+            displayName: 'GitHub Stacks Cli'
+            dependsOn: []
+            condition:
+            variableGroups:
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'github'
+              checkVariantName: 'stacks/cli'
+              cdmVariables:
+                GITHUB_TOKEN: $(GITHUB_TOKEN)
+              ADOVariables:
+
+          - name: github_stacks_docker
+            displayName: 'GitHub Stacks Docker'
+            dependsOn: []
+            condition:
+            variableGroups:
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'github'
+              checkVariantName: 'stacks/docker'
+              cdmVariables:
+                GITHUB_TOKEN: $(GITHUB_TOKEN)
+              ADOVariables:
+
+          - name: github_stacks_infrastructure
+            displayName: 'GitHub Stacks Infrastructure'
+            dependsOn: []
+            condition:
+            variableGroups:
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'github'
+              checkVariantName: 'stacks/infrastructure'
+              cdmVariables:
+                GITHUB_TOKEN: $(GITHUB_TOKEN)
+              ADOVariables:
+
+          - name: azure_devops
+            displayName: 'Azure DevOps'
+            dependsOn: []
+            condition:
+            variableGroups:
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'azure/azure_devops'
+              cdmVariables:
+                ADO_ACCESS_TOKEN: $(System.AccessToken)
+              ADOVariables:
+
+      - name: nonprod
+        displayName: 'NONPROD'
+        dependsOn: ['build']
+        condition:
+        variableGroups:
+          - azure-sp-creds
+        variableTemplates:
+        variables:
+        jobs:
+
+          - name: azure_kubernetes_service
+            displayName: 'Azure Kubernetes Service'
+            dependsOn: []
+            condition:
+            variableGroups:
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'azure/azure_kubernetes_service'
+              cdmVariables:
+                ARM_TENANT_ID: $(ARM_TENANT_ID)
+                ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
+                ARM_CLIENT_ID: $(ARM_CLIENT_ID)
+                ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
+              ADOVariables:
+
+          - name: azure_application_gateway
+            displayName: 'Azure Application Gateway'
+            dependsOn: []
+            condition:
+            variableGroups:
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'azure/azure_application_gateway'
+              cdmVariables:
+                ARM_TENANT_ID: $(ARM_TENANT_ID)
+                ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
+                ARM_CLIENT_ID: $(ARM_CLIENT_ID)
+                ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
+              ADOVariables:
+
+          - name: aws_elastic_kubernetes_service
+            displayName: 'AWS Elastic Kubernetes Service'
+            dependsOn: []
+            condition:
+            variableGroups:
+              - aws-creds
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'aws/aws_elastic_kubernetes_service'
+              cdmVariables:
+                AWS_ACCESS_KEY_ID: $(AWS_ACCESS_KEY_ID)
+                AWS_SECRET_ACCESS_KEY: $(AWS_SECRET_ACCESS_KEY)
+              ADOVariables:
+
+      - name: prod
+        displayName: 'PROD'
+        dependsOn: ['build']
+        condition:
+        variableGroups:
+          - azure-sp-creds
+        variableTemplates:
+        variables:
+        jobs:
+
+          - name: digicert
+            displayName: 'Digicert'
+            dependsOn: []
+            condition:
+            variableGroups:
+              - digicert
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'digicert'
+              cdmVariables:
+                DIGICERT_ORGANISATION_ID: $(DIGICERT_ORGANISATION_ID)
+                DIGICERT_API_KEY: $(DIGICERT_API_KEY)
+              ADOVariables:
+
+          - name: azure_kubernetes_service
+            displayName: 'Azure Kubernetes Service'
+            dependsOn: []
+            condition:
+            variableGroups:
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'azure/azure_kubernetes_service'
+              cdmVariables:
+                ARM_TENANT_ID: $(ARM_TENANT_ID)
+                ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
+                ARM_CLIENT_ID: $(ARM_CLIENT_ID)
+                ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
+              ADOVariables:
+
+          - name: azure_application_gateway
+            displayName: 'Azure Application Gateway'
+            dependsOn: []
+            condition:
+            variableGroups:
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'azure/azure_application_gateway'
+              cdmVariables:
+                ARM_TENANT_ID: $(ARM_TENANT_ID)
+                ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
+                ARM_CLIENT_ID: $(ARM_CLIENT_ID)
+                ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
+              ADOVariables:
+
+          - name: aws_elastic_kubernetes_service
+            displayName: 'AWS Elastic Kubernetes Service'
+            dependsOn: []
+            condition:
+            variableGroups:
+              - aws-creds
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'aws/aws_elastic_kubernetes_service'
+              cdmVariables:
+                AWS_ACCESS_KEY_ID: $(AWS_ACCESS_KEY_ID)
+                AWS_SECRET_ACCESS_KEY: $(AWS_SECRET_ACCESS_KEY)
+              ADOVariables:
+
+variables:
+  - template: templates/variables/pipeline_variables.yml
+  - template: ../../../templates/variables/common_pipeline_variables.yml
+
+  - name: isPR
+    value: $[startsWith(variables['Build.SourceBranch'], 'refs/pull')]
+  - name: isMainBranch
+    value: $[eq(variables['Build.SourceBranch'], 'refs/heads/main')]
+  - name: isPR
+    value: $[startsWith(variables['Build.SourceBranch'], 'refs/pull')]
+
+pool:
+  vmImage: '$(ado_pipeline_vm_image)'
+
+stages:
+  - stage: build
+    displayName: 'Build'
+
+    jobs:
+      - job: validate
+        displayName: 'Validate'
+
+        steps:
+          - template: ../../../templates/pipeline/tasks/taskctl_setup.yml
+            parameters:
+              taskctlVersion: $(taskctl_version)
+
+          - task: Bash@3
+            name: image_pull
+            displayName: 'PULL: Taskctl Image'
+            inputs:
+              targetType: inline
+              script: taskctl image:pull
+
+          - task: Bash@3
+            displayName: 'LINT: Code'
+            inputs:
+              targetType: inline
+              script: |
+                taskctl lint
+
+          - task: Bash@3
+            displayName: 'CLONE: CDM Library Repository'
+            inputs:
+              targetType: inline
+              script: |
+                taskctl github:cdm_library
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'PUBLISH: CDM Library Artifact'
+            inputs:
+              targetPath: '$(Build.SourcesDirectory)/$(cdm_library_directory)'
+              artifact: 'cdm_library'
+              publishLocation: 'pipeline'
+
+  - ${{ each stage in parameters.cdm_stages }}:
+      - stage: ${{ stage.name }}
+        displayName: ${{ stage.displayName }}
+        dependsOn: ${{ stage.dependsOn }}
+        condition: ${{ stage.condition }}
+        variables:
+          - name: stage_name
+            value: ${{ stage.name }}
+          - name: stage_display_name
+            value: ${{ stage.displayName }}
+
+          - ${{ if stage.variableGroups }}:
+              - ${{ each group in stage.variableGroups }}:
+                  - group: ${{ group }}
+
+          - ${{ if stage.variableTemplates }}:
+              - ${{ each template in stage.variableTemplates }}:
+                  - template: 'templates/variables//${{ template }}'
+
+          - ${{ if stage.variables }}:
+              - ${{ each variable in stage.variables }}:
+                  - name: ${{ variable.key }}
+                    value: ${{ variable.value }}
+
+        jobs:
+          - ${{ each job in stage.jobs }}:
+              - job: ${{ job.name }}
+                displayName: ${{ job.displayName }}
+                dependsOn: ${{ job.dependsOn }}
+                condition: ${{ job.condition }}
+                variables:
+                  - name: cdm_working_directory
+                    value: '$(Build.SourcesDirectory)'
+                  - name: check_display_name
+                    value: ${{ job.displayName }}
+                  - name: job_id
+                    value: $(System.JobId)
+                  - name: check_name
+                    value: ${{ job.tasks.checkName }}
+                  - name: check_variant_name
+                    value: ${{ job.tasks.checkVariantName }}
+
+                  - ${{ if job.variableGroups }}:
+                      - ${{ each group in job.variableGroups}}:
+                          - group: ${{ group }}
+
+                  - ${{ if job.tasks.checkVariantName }}:
+                      - template: '../../../../../${{ variables.cdm_checks_directory }}/${{ variables.check_name }}/${{ variables.check_variant_name }}/ado_pipeline_variables.yml'
+                  - ${{ else }}:
+                      - template: '../../../../../${{ variables.cdm_checks_directory }}/${{ variables.check_name }}/ado_pipeline_variables.yml'
+
+                  - ${{ if job.variables }}:
+                      - ${{ each variable in job.variables }}:
+                          - name: ${{ variable.key }}
+                            value: ${{ variable.value }}
+
+                steps:
+                  - task: DownloadPipelineArtifact@2
+                    displayName: 'DOWNLOAD: CDM Library Artifact'
+                    inputs:
+                      artifactName: 'cdm_library'
+                      targetPath: '$(Build.SourcesDirectory)/$(cdm_library_directory)'
+
+                  - ${{ if eq(job.tasks.useTaskCtl, true) }}:
+                      - template: ../../../templates/pipeline/tasks/taskctl_setup.yml
+                        parameters:
+                          taskctlVersion: $(taskctl_version)
+
+                  - task: PowerShell@2
+                    displayName: 'RUN: CDM Check'
+                    inputs:
+                      targetType: 'filePath'
+                      workingDirectory: $(cdm_working_directory)
+                      filePath: '$(cdm_working_directory)/$(cdm_library_directory)/$(cdm_checks_directory)/Invoke-CDMCheck.ps1'
+                    env:
+                      ${{ if job.tasks.cdmVariables }}:
+                        ${{ each variable in job.tasks.cdmVariables }}:
+                          ${{ insert }}:
+                            ${{ variable.key }}: ${{ variable.value }}
+
+                  - ${{ if job.tasks.ADOVariables }}:
+                      - task: PowerShell@2
+                        displayName: 'CREATE: ADO Work Item'
+                        condition: failed()
+                        inputs:
+                          targetType: 'filePath'
+                          workingDirectory: $(cdm_working_directory)
+                          filePath: '$(cdm_working_directory)/$(cdm_library_directory)/$(cdm_integrations_directory)/ado/Invoke-ADOIntegration.ps1'
+                        env:
+                          ADO_ACTION: 'CreateWorkItem'
+                          ${{ each variable in job.tasks.ADOVariables }}:
+                            ${{ insert }}:
+                              ${{ variable.key }}: ${{ variable.value }}
+
+                  - task: PublishTestResults@2
+                    displayName: 'PUBLISH: CDM Check Results'
+                    condition: succeededOrFailed()
+                    inputs:
+                      testRunTitle: '${{ stage.displayName }} - ${{ job.displayName }}'
+                      testResultsFormat: 'NUnit'
+                      testResultsFiles: '$(cdm_working_directory)/$(cdm_checks_directory)/${{ job.tasks.checkName }}/*.xml'
+                      failTaskOnFailureToPublishResults: true

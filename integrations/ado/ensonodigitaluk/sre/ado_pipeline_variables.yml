@@ -1,0 +1,21 @@
+variables:
+  - group: 'ensono-digital-sre-ado'
+
+  # ado integration
+  - name: ado_organisation_name
+    value: 'ensonodigitaluk'
+  - name: ado_project_name
+    value: 'sre'
+  # if the ADO integration is within the same organisation as this pipeline then use '$(System.AccessToken)'
+  # if the ADO integration is outside of the organisation running this pipeline, in the target organisation create a perosnal access token (PAT) and store this as a secret
+  - name: ado_access_token
+    value: '$(System.AccessToken)'
+
+  - name: ado_system_collection_uri
+    value: $(System.CollectionUri)
+  - name: ado_system_project_name
+    value: $(System.TeamProject)
+  - name: ado_build_id
+    value: $(Build.BuildId)
+  - name: ado_build_number
+    value: $(Build.BuildNumber)

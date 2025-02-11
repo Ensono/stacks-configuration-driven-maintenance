@@ -1,0 +1,5 @@
+variables:
+  - template: ../../../../../../../integrations/ado/ensonodigitaluk/sre/ado_pipeline_variables.yml
+
+  - name: client_name
+    value: 'Stacks'

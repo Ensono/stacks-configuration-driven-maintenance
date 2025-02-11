@@ -1,0 +1,21 @@
+tasks:
+  image:pull:
+    context: powershell
+    command: ""
+
+  github:cdm_library:
+    context: powershell
+    description: Clone GitHub CDM library repository
+    command:
+      - |
+        Write-Host ("Cloning repository {0}" -f $env:CDM_LIBRARY_REPOSITORY)
+        git clone --no-checkout ("{0}.git" -f $env:CDM_LIBRARY_REPOSITORY) $env:CDM_LIBRARY_DIRECTORY
+        cd $env:CDM_LIBRARY_DIRECTORY
+        git fetch --tags
+        git checkout tags/$env:CDM_LIBRARY_REPOSITORY_TAG -b cdm_library
+
+  lint:yaml:
+    context: powershell
+    description: Perform YAML linting
+    command:
+      - Invoke-YamlLint

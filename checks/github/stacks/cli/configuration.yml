@@ -1,0 +1,6 @@
+runbook: https://google.com
+owner: Ensono
+dependabotPRStaleInDays: 10
+dependabotPRMaxCount: 3
+repositories:
+  - stacks-cli
