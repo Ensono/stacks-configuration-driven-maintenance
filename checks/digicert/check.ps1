@@ -11,10 +11,10 @@ $parentConfiguration.Add('digicertAPIkey', $env:DIGICERT_API_KEY)
 $parentConfiguration.Add('digicertOrganisationId', $env:DIGICERT_ORGANISATION_ID)
 
 # pester file
-if ([string]::IsNullOrEmpty($env:CHECK_VARIANT_NAME)) {
-    $script:pesterFile = ("{0}/{1}" -f $parentConfiguration.checkDirectory , "pester.ps1")
+if ([string]::IsNullOrEmpty($parentConfiguration.checkVariantName)) {
+    $script:pesterFile = ("{0}/{1}/{2}" -f $parentConfiguration.cdmChecksDirectory, $parentConfiguration.checkName, "pester.ps1")
 } else {
-    $script:pesterFile = ("{0}/{1}/{2}/{3}" -f $parentConfiguration.cdmLibraryDirectory, $parentConfiguration.checkDirectory, $env:CHECK_VARIANT_NAME, "pester.ps1")
+    $script:pesterFile = ("{0}/{1}/{2}/{3}/{4}" -f $parentConfiguration.cdmLibraryDirectory, $parentConfiguration.cdmChecksDirectory, $parentConfiguration.checkName, $parentConfiguration.checkVariantName, "pester.ps1")
 }
 
 if (Test-Path -Path $pesterFile) {
@@ -51,3 +51,5 @@ $script:pesterConfiguration = [PesterConfiguration] @{
 }
 
 Invoke-Pester -Configuration $pesterConfiguration
+
+Write-Information -MessageData `n
