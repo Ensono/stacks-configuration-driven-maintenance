@@ -1,4 +1,5 @@
-runbook: https://google.com
-requiredVersionConstraints:
-  - ~> 1.0
-  - ~> 1.9
+terraform:
+  runbook:
+  requiredVersionConstraints:
+    - ~> 1.0
+    - ~> 1.9

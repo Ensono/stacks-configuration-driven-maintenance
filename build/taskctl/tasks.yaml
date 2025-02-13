@@ -8,11 +8,10 @@ tasks:
     description: Clone GitHub CDM library repository
     command:
       - |
-        Write-Host ("Cloning repository {0}" -f $env:CDM_LIBRARY_REPOSITORY)
+        Write-Host ("Cloning repository '{0}' with ref '{1}'" -f $env:CDM_LIBRARY_REPOSITORY, $env:CDM_LIBRARY_REPOSITORY_REF)
         git clone --no-checkout ("{0}.git" -f $env:CDM_LIBRARY_REPOSITORY) $env:CDM_LIBRARY_DIRECTORY
         cd $env:CDM_LIBRARY_DIRECTORY
-        git fetch --tags
-        git checkout tags/$env:CDM_LIBRARY_REPOSITORY_TAG -b cdm_library
+        git checkout $env:CDM_LIBRARY_REPOSITORY_REF -b cdm_library
 
   lint:yaml:
     context: powershell

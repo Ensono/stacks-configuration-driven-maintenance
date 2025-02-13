@@ -3,28 +3,36 @@
     The validation could be directly in this file or via a testing framwework such as Pester - https://pester.dev/
 #>
 
-# pester filename
-if (Test-Path -Path ("{0}/{1}" -f $checkDirectory , "pester.ps1")) {
-    $script:pesterFile = ("{0}/{1}" -f $checkDirectory , "pester.ps1")
-} else {
-    $script:pesterFile = ("{0}/{1}/{2}/{3}" -f $env:CDM_LIBRARY_DIRECTORY, $checkDirectory, $env:PESTER_VARIANT_NAME, "pester.ps1")
-}
-
-if (Test-Path -Path $pesterFile) {
-    Write-Information -MessageData ("Running Pester from '{0}'" -f $pesterFile)
-} else {
-    throw ("Pester filename '{0}' cannot be found" -f $pesterFile)
-}
-
 # installing dependencies
 Install-PowerShellModules -moduleNames ("Pester")
 
-# configuration available in the discovery and run phases of Pester
+# extending parent configuration
 $parentConfiguration.Add('armTenantId', $env:ARM_TENANT_ID)
 $parentConfiguration.Add('armSubscriptionId', $env:ARM_SUBSCRIPTION_ID)
 $parentConfiguration.Add('armClientId', $env:ARM_CLIENT_ID)
 $parentConfiguration.Add('armClientSecret', $env:ARM_CLIENT_SECRET)
 
+# pester file
+if ([string]::IsNullOrEmpty($env:CHECK_VARIANT_NAME)) {
+    $script:pesterFile = ("{0}/{1}" -f $parentConfiguration.checkDirectory , "pester.ps1")
+} else {
+    $script:pesterFile = ("{0}/{1}/{2}/{3}" -f $parentConfiguration.cdmLibraryDirectory, $parentConfiguration.checkDirectory, $env:CHECK_VARIANT_NAME, "pester.ps1")
+}
+
+if (Test-Path -Path $pesterFile) {
+    Write-Information -MessageData ("Running Pester from '{0}'" -f $pesterFile)
+} else {
+    throw ("Pester file '{0}' cannot be found" -f $pesterFile)
+}
+
+# output file
+if ([string]::IsNullOrEmpty(($parentConfiguration.checkName).split("/")[1])) {
+    $script:outputFile = ("{0}_{1}" -f $parentConfiguration.checkName, "results.xml")
+} else {
+    $script:outputFile = ("{0}_{1}" -f ($parentConfiguration.checkName).split("/")[1], "results.xml")
+}
+
+# configuration available in the discovery and run phases of Pester
 $script:pesterContainer = New-PesterContainer -Path $pesterFile -Data @{
     parentConfiguration = $parentConfiguration
 }
@@ -40,7 +48,7 @@ $script:pesterConfiguration = [PesterConfiguration] @{
     TestResult = @{
         Enabled      = $true
         OutputFormat = "NUnitXml"
-        OutputPath   = ("{0}/{1}" -f $PSScriptRoot, ("{0}_{1}_results.xml" -f "cdm", "check"))
+        OutputPath   = ("{0}/{1}" -f $PSScriptRoot, $outputFile)
     }
 }
 

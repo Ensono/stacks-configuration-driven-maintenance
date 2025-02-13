@@ -1,6 +1,8 @@
-runbook: https://google.com
-owner: Ensono
-dependabotPRStaleInDays: 10
-dependabotPRMaxCount: 3
-repositories:
-  - stacks-infrastructure-eks
+github:
+  runbook:
+  owner: Ensono
+  repositories:
+    - stacks-infrastructure-eks
+  dependabot:
+    PRStaleInDays: 10
+    PRMaxCount: 3

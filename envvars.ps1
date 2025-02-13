@@ -18,9 +18,8 @@ $env:CDM_CHECKS_DIRECTORY = "checks"
 $env:CDM_INTEGRATIONS_DIRECTORY = "integrations"
 
 $env:CDM_LIBRARY_REPOSITORY = "https://github.com/Ensono/stacks-cdm-library"
-$env:CDM_LIBRARY_REPOSITORY_TAG = "0.1.0"
-$env:CDM_LIBRARY_DIRECTORY = "TBC" # path to the local CDM Library code
-
+$env:CDM_LIBRARY_REPOSITORY_TAG = "tags/0.1.1"
+$env:CDM_LIBRARY_DIRECTORY = "TBC" # path to the local clone CDM Library code
 
 <#f
     Static ADO integration pipeline variables:
@@ -43,21 +42,19 @@ $env:JOB_ID = "TBC"
     checks/[check name]/pipeline_variables.yml
     checks/[check name]/[check variant name]/pipeline_variables.yml
 #>
-$env:SKIP_UNTIL = "01/01/1974 00:40"
+$env:SKIP_UNTIL = "01/01/1974 00:00"
 
 
 <#
     Stage and job pipeline variables:
 #>
 $env:STAGE_NAME = "nonprod"
-$env:STAGE_DISPLAY_NAME = "NonProd"
+$env:STAGE_DISPLAY_NAME = "DEV East US 2"
 
-$env:CHECK_DISPLAY_NAME = "Azure Application Gateway"
-$env:CHECK_NAME = "azure/azure_application_gateway"
-$env:CHECK_VARIANT_NAME = ""
-
-$env:PESTER_VARIANT_NAME = "sre"
-
+$env:CHECK_DISPLAY_NAME = "Terraform"
+$env:CHECK_NAME = "terraform"
+$env:CHECK_VARIANT_NAME = "sre"
+$env:CONFIGURATION_VARIANT_NAME = ""
 
 <#
     Sensative variables dot sourced from:

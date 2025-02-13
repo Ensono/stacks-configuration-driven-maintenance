@@ -47,7 +47,7 @@ parameters:
             tasks:
               useTaskCtl: false
               checkName: 'github'
-              checkVariantName: 'stacks/java'
+              configurationVariantName: 'stacks/java'
               cdmVariables:
                 GITHUB_TOKEN: $(GITHUB_TOKEN)
               ADOVariables:
@@ -61,7 +61,7 @@ parameters:
             tasks:
               useTaskCtl: false
               checkName: 'github'
-              checkVariantName: 'stacks/cli'
+              configurationVariantName: 'stacks/cli'
               cdmVariables:
                 GITHUB_TOKEN: $(GITHUB_TOKEN)
               ADOVariables:
@@ -75,7 +75,7 @@ parameters:
             tasks:
               useTaskCtl: false
               checkName: 'github'
-              checkVariantName: 'stacks/docker'
+              configurationVariantName: 'stacks/docker'
               cdmVariables:
                 GITHUB_TOKEN: $(GITHUB_TOKEN)
               ADOVariables:
@@ -89,7 +89,7 @@ parameters:
             tasks:
               useTaskCtl: false
               checkName: 'github'
-              checkVariantName: 'stacks/infrastructure'
+              configurationVariantName: 'stacks/infrastructure'
               cdmVariables:
                 GITHUB_TOKEN: $(GITHUB_TOKEN)
               ADOVariables:
@@ -322,23 +322,23 @@ stages:
                 dependsOn: ${{ job.dependsOn }}
                 condition: ${{ job.condition }}
                 variables:
+                  - name: job_id
+                    value: $(System.JobId)
                   - name: cdm_working_directory
                     value: '$(Build.SourcesDirectory)'
                   - name: check_display_name
                     value: ${{ job.displayName }}
-                  - name: job_id
-                    value: $(System.JobId)
                   - name: check_name
                     value: ${{ job.tasks.checkName }}
-                  - name: check_variant_name
-                    value: ${{ job.tasks.checkVariantName }}
+                  - name: configuration_variant_name
+                    value: ${{ job.tasks.configurationVariantName }}
 
                   - ${{ if job.variableGroups }}:
                       - ${{ each group in job.variableGroups}}:
                           - group: ${{ group }}
 
-                  - ${{ if job.tasks.checkVariantName }}:
-                      - template: '../../../../../${{ variables.cdm_checks_directory }}/${{ variables.check_name }}/${{ variables.check_variant_name }}/ado_pipeline_variables.yml'
+                  - ${{ if job.tasks.configurationVariantName }}:
+                      - template: '../../../../../${{ variables.cdm_checks_directory }}/${{ variables.check_name }}/${{ variables.configuration_variant_name }}/ado_pipeline_variables.yml'
                   - ${{ else }}:
                       - template: '../../../../../${{ variables.cdm_checks_directory }}/${{ variables.check_name }}/ado_pipeline_variables.yml'
 

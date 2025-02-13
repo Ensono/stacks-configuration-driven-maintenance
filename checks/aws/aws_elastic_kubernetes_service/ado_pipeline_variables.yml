@@ -1,5 +1,5 @@
 variables:
   - name: skip_until
     value: '01/01/1974 00:00'
-  - name: pester_variant_name
+  - name: check_variant_name
     value: 'sre'
