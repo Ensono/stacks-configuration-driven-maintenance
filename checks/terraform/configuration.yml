@@ -1,5 +1,5 @@
 terraform:
-  runbook:
+  runbook: 'http://www.ensono.com'
   requiredVersionConstraints:
-    - ~> 1.0
-    - ~> 1.9
+    - '~> 1.0'
+    - '~> 1.9'

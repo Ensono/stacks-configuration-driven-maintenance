@@ -19,7 +19,7 @@ variables:
     value: 'https://github.com/Ensono/stacks-cdm-library'
   # branch: [branch name] and a tag: tags/[tag name]
   - name: cdm_library_repository_ref
-    value: 'tags/0.1.2'
+    value: 'tags/0.1.3'
   - name: cdm_library_directory
     value: 'cdm_library'
 

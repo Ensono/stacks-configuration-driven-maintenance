@@ -1,12 +1,12 @@
 aws/aws_elastic_kubernetes_service:
-  runbook:
+  runbook: 'http://www.ensono.com'
   versionThreshold: 2
   stages:
-    - name: nonprod
+    - name: 'nonprod'
       targets:
-        - resourceName: ensono-stacks-nonprod-ew2-eks
-          resourceRegion: eu-west-2
-    - name: prod
+        - resourceName: 'ensono-stacks-nonprod-ew2-eks'
+          resourceRegion: 'eu-west-2'
+    - name: 'prod'
       targets:
-        - resourceName: ensono-stacks-prod-ew2-eks
-          resourceRegion: eu-west-2
+        - resourceName: 'ensono-stacks-prod-ew2-eks'
+          resourceRegion: 'eu-west-2'

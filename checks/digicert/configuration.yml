@@ -1,10 +1,10 @@
 digicert:
-  runbook:
-  baseURL: https://www.digicert.com/services/v2
+  runbook: 'http://www.ensono.com'
+  baseURL: 'https://www.digicert.com/services/v2'
   organisation:
     contacts:
-      organisation: Milan Juza
-      technical: Colm Campbell
+      organisation: 'Milan Juza'
+      technical: 'Colm Campbell'
     renewBeforeInMonths: 2
   orders:
     renewBeforeInDays: 30

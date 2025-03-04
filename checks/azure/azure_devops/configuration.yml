@@ -1,15 +1,15 @@
 azure/azure_devops:
-  runbook:
-  organisation: ensonodigitaluk
-  baseURL: https://dev.azure.com
+  runbook: 'http://www.ensono.com'
+  organisation: 'ensonodigitaluk'
+  baseURL: 'https://dev.azure.com'
   projects:
-    - name: Stacks
+    - name: 'Stacks'
       builds:
-        - buildName: stacks-cli
-          buildBranch: refs/heads/main
-        - buildName: independent-runner
-          buildBranch: refs/heads/main
-    - name: SRE
+        - buildName: 'stacks-cli'
+          buildBranch: 'refs/heads/main'
+        - buildName: 'independent-runner'
+          buildBranch: 'refs/heads/main'
+    - name: 'SRE'
       builds:
-        - buildName: Ensono.EnsonoDigital.SRE.ADOBacklogGroomer
-          buildBranch: refs/heads/main
+        - buildName: 'Ensono.EnsonoDigital.SRE.ADOBacklogGroomer'
+          buildBranch: 'refs/heads/main'

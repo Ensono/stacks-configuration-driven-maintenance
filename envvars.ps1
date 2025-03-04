@@ -53,7 +53,7 @@ $env:STAGE_DISPLAY_NAME = "DEV East US 2"
 
 $env:CHECK_DISPLAY_NAME = "Terraform"
 $env:CHECK_NAME = "terraform"
-$env:CHECK_VARIANT_NAME = "sre"
+$env:CHECK_VARIANT_NAME = "compliance"
 $env:CONFIGURATION_VARIANT_NAME = ""
 
 <#

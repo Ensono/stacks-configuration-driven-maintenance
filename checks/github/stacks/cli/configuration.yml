@@ -1,8 +1,8 @@
 github:
-  runbook:
-  owner: Ensono
+  runbook: 'http://www.ensono.com'
+  owner: 'Ensono'
   repositories:
-    - stacks-cli
+    - 'stacks-cli'
   dependabot:
     PRStaleInDays: 10
     PRMaxCount: 3
