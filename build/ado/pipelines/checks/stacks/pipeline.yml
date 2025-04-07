@@ -359,6 +359,12 @@ stages:
                         parameters:
                           taskctlVersion: $(taskctl_version)
 
+                  # gcloud cli relies on a keyfile to authenticate and so a secure file is needed rather than using a single key string
+                  - ${{ if variable['secureFile'] }}:
+                      - task: DownloadSecureFile@1
+                        inputs:
+                          secureFile: $(secureFile)
+
                   - task: PowerShell@2
                     displayName: 'RUN: CDM Check'
                     inputs:
