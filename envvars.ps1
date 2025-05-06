@@ -63,3 +63,9 @@ $env:CONFIGURATION_VARIANT_NAME = ""
     DO NOT COMMIT THIS FILE TO SOURCE CONTROL
 #>
 . ./envvars_sensative.ps1
+
+
+<#
+    Taskctl
+#>
+# taskctl lint:yaml
