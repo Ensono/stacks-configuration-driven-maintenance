@@ -21,7 +21,7 @@ $env:CDM_LIBRARY_REPOSITORY = "https://github.com/Ensono/stacks-cdm-library"
 $env:CDM_LIBRARY_REPOSITORY_TAG = "tags/0.1.1"
 $env:CDM_LIBRARY_DIRECTORY = "TBC" # path to the local clone CDM Library code
 
-<#f
+<#
     Static ADO integration pipeline variables:
     integration/ado/[organisation]/[project]/ado_pipeline_variables.yml
 #>
@@ -39,8 +39,8 @@ $env:JOB_ID = "TBC"
 
 <#
     Static check variables:
-    checks/[check name]/pipeline_variables.yml
-    checks/[check name]/[check variant name]/pipeline_variables.yml
+    checks/[check name]/ado_pipeline_variables.yml
+    checks/[check name]/[configuration variant name]/ado_pipeline_variables.yml
 #>
 $env:SKIP_UNTIL = "01/01/1974 00:00"
 
@@ -60,6 +60,36 @@ $env:CONFIGURATION_VARIANT_NAME = ""
     Sensative variables dot sourced from:
     envvars_sensative.ps1
 
+    Examples...
+    Cloud
+    Azure:
+    $env:ARM_TENANT_ID
+    $env:ARM_SUBSCRIPTION_ID
+    $env:ARM_CLIENT_ID
+    $env:ARM_CLIENT_SECRET
+
+    AWS:
+    $env:AWS_ACCESS_KEY_ID
+    $env:AWS_SECRET_ACCESS_KEY
+
+    Checks
+    GitHub:
+    $env:GITHUB_TOKEN
+
+    Digicert:
+    $env:DIGICERT_ORGANISATION_ID
+    $env:DIGICERT_API_KEY
+
+    Integrations
+    ADO:
+    $env:ADO_ACCESS_TOKEN
+
     DO NOT COMMIT THIS FILE TO SOURCE CONTROL
 #>
 . ./envvars_sensative.ps1
+
+
+<#
+    Taskctl
+#>
+# taskctl lint:yaml
