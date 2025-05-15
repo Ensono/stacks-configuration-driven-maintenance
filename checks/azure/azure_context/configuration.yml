@@ -1,0 +1,8 @@
+azure/azure_context:
+  runbook: 'http://www.ensono.com'
+  stages:
+  - name: 'nonprod'
+    subscription:
+      name: 'ensono.stacks'
+      state: 'Enabled'
+      offerId: 'MS-AZR-0148P'

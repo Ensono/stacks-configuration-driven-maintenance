@@ -149,6 +149,22 @@ parameters:
                 ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
               ADOVariables:
 
+          - name: azure_context
+            displayName: 'Azure Context'
+            dependsOn: []
+            condition:
+            variableGroups:
+            variables:
+            tasks:
+              useTaskCtl: false
+              checkName: 'azure/azure_context'
+              cdmVariables:
+                ARM_TENANT_ID: $(ARM_TENANT_ID)
+                ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
+                ARM_CLIENT_ID: $(ARM_CLIENT_ID)
+                ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
+              ADOVariables:
+
           - name: aws_elastic_kubernetes_service
             displayName: 'AWS Elastic Kubernetes Service'
             dependsOn: []
