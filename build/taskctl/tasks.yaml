@@ -9,13 +9,13 @@ tasks:
     command:
       - |
         Write-Host ("Cloning repository '{0}' with ref '{1}'" -f $env:CDM_LIBRARY_REPOSITORY, $env:CDM_LIBRARY_REPOSITORY_REF)
-        
+
         if ($env:CDM_LIBRARY_REPOSITORY_REF.StartsWith("tags/")) {
           git clone --no-checkout ("{0}.git" -f $env:CDM_LIBRARY_REPOSITORY) $env:CDM_LIBRARY_DIRECTORY
         } else {
           git clone --no-checkout --branch $env:CDM_LIBRARY_REPOSITORY_REF ("{0}.git" -f $env:CDM_LIBRARY_REPOSITORY) $env:CDM_LIBRARY_DIRECTORY
         }
-        
+
         cd $env:CDM_LIBRARY_DIRECTORY
         git checkout $env:CDM_LIBRARY_REPOSITORY_REF -b cdm_library
 
