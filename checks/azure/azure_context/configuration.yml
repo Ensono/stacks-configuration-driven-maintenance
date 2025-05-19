@@ -5,4 +5,4 @@ azure/azure_context:
     subscription:
       name: 'ensono.stacks'
       state: 'Enabled'
-      offerId: 
+      offerId:
