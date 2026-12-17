@@ -12,7 +12,7 @@ describes the reusable execution contract.
 | Reusable Pester assertions, shared runner or helper | CDM library |
 | Client targets, thresholds, stage or job wiring, variables | Configuration repository |
 | New reusable check and its client registration | Both |
-| Client-specific Pester override | Configuration repository; `pester.ps1` takes precedence over the library variant |
+| Client-specific Pester override | Configuration repository; see the library runner orientation for precedence |
 | ADO integration implementation / client settings | Library / configuration repository, respectively |
 
 Keep the two repositories' changes and reviews separate. If the client needs
@@ -56,13 +56,12 @@ Do not copy real target identifiers or credentials into examples.
    authorized; it can write to ADO.
 5. **Validate and report.** Review paths, variants, stage names, environment
    mappings and the pinned ref. Run `taskctl lint` from this repository's root
-   if taskctl and Docker are available. There is no library-wide test command.
-   Individual checks may need additional tools, modules, credentials and
-   access; AKS execution requires an authorized Azure target and is not a
-   default local validation step. In an approved environment, verify the
-   pipeline runs the intended check, publishes NUnit results, and reports
-   failures as expected. Verify any explicitly enabled integration separately.
-   State exactly what ran and what could not be verified.
+   if taskctl and Docker are available; it uses the configured container image.
+   See the library runner orientation for check validation limits. In an
+   approved environment, verify the pipeline runs the intended check,
+   publishes NUnit results, and reports failures as expected. Verify any
+   explicitly enabled integration separately. State exactly what ran and
+   what could not be verified.
 
 ## Completion checklist
 

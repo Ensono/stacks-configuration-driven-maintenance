@@ -95,25 +95,13 @@ cdm-workspace/
 ```
 
 Git and access to both repositories are needed to clone them. You can also open
-this repository on its own; the library contains the shared runner and Pester
-implementations used by the pipeline.
+this repository on its own. The paired workspace makes it easier to follow
+client configuration and pipeline wiring alongside shared check implementation.
 
-Working with both repositories makes the end-to-end flow easier to follow:
-
-1. Decide whether the change belongs in the client configuration and pipeline,
-   the reusable library, or both. Inspect the closest existing check; for
-   example, compare `checks/azure/azure_kubernetes_service/` here with
-   `checks/azure/azure_kubernetes_service/compliance/` in the library.
-2. Make the required changes in each repository. The pipeline uses a pinned
-   library ref, so ensure it includes any companion library changes before
-   relying on the pipeline to run them.
-3. Validate what is possible locally before using the pipeline for integration
-   validation. Run `taskctl lint` from this repository's root to lint YAML;
-   this requires taskctl and Docker and uses the configured container image.
-   The library has no repository-wide test command. Individual checks require
-   PowerShell, Pester and check-specific modules, tools, credentials or target
-   access. For example, executing the AKS check requires Azure credentials
-   and cluster access; it is not a default local validation step.
+Choose the appropriate repository, inspect a similar check, make the required
+changes and validate locally before relying on the pipeline. See the
+[check quickstart](docs/add-maintenance-check.md) for the workflow and
+validation details.
 
 [`envvars.ps1`](envvars.ps1) is an existing local environment starting point,
 not a ready-to-run setup: it contains placeholders, uses a Windows time zone,
@@ -122,9 +110,7 @@ and intended for local sensitive variables. The helper assigns
 `CDM_LIBRARY_DIRECTORY` a placeholder; set it to the local library clone after
 loading the helper and review the other values before running a check. Its
 library tag differs from the pipeline's pinned ref; check the pipeline
-configuration when aligning versions. Keep credentials out of committed YAML,
-source files, fixtures and logs; use local-only environment variables or
-secure pipeline variables instead.
+configuration when aligning versions.
 
 ## Orientation
 

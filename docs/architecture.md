@@ -24,26 +24,16 @@ For a change walkthrough, see [Add a maintenance check](add-maintenance-check.md
    `ado_pipeline_variables.yml`, and maps check-specific environment inputs.
    Stages and jobs can have dependencies and conditions.
 3. The job runs the library's `checks/Invoke-CDMCheck.ps1` with this repository
-   as its working directory. The runner resolves the client check script and
-   configuration, checks the skip date, builds `parentConfiguration`, and
-   invokes the client script.
-4. A client script typically adds its required environment inputs and calls
-   the library's `checks/@check.ps1`. That entry point prefers a client-side
-   `pester.ps1`; otherwise it selects a library Pester file using
-   `check_variant_name`. It passes `parentConfiguration` to Pester, writes
-   NUnit XML under the client check directory, and fails the task if the run
-   does not pass. The pipeline publishes matching XML on success or failure.
-5. A job can also include a failed-condition ADO work-item task if
+   as its working directory. The [library runner orientation](https://github.com/Ensono/stacks-cdm-library/blob/main/docs/runner-architecture.md)
+   describes configuration selection, check execution and NUnit output.
+   The pipeline publishes matching XML on success or failure; a skipped check
+   may not produce a result file.
+4. A job can also include a failed-condition ADO work-item task if
    `ADOVariables` is supplied. This is a separate write-capable integration,
    not part of a passive check. The example jobs currently leave that field
    empty, and the sample parent mappings are placeholders; ticket creation is
    therefore not enabled by the checked-in jobs. Do not assume Slack
    notification is implemented by this example.
-
-`configurationVariantName` chooses the client configuration and variable
-template; `check_variant_name` chooses a library implementation. A skipped
-check does not run Pester, so it may not produce a result file. Inspect the
-actual job and published results rather than assuming a check ran.
 
 ## AKS example
 

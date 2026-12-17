@@ -21,19 +21,12 @@ validation. Ask for missing behavioral or access decisions.
    example.
 2. State intended files and validation. Determine whether the library needs a
    companion change; do not duplicate reusable assertions in client wiring.
-3. Add or update the client check script, non-secret YAML, variable template
-   and stage jobs as needed. Keep check names, stage targets, environment
-   mappings, skip settings and paths consistent. Distinguish the client
-   configuration variant from the library check variant.
-4. Verify that the pipeline's pinned library ref contains the required
-   implementation. If unavailable or not yet published, report the blocker
-   rather than assuming a sibling checkout is used. Use secure variables for
-   secrets; do not enable the write-capable ADO integration without explicit
-   authorization.
-5. Check paths and configuration consistency, and run `taskctl lint` from
-   this repository if taskctl and Docker are available. Runtime checks may
-   require external tools, credentials and approved target access; do not run
-   against live resources by default.
+3. Configure and register the client check using the quickstart and current
+   repository patterns. Check its inputs, paths, variants and stage mappings.
+4. Verify the pinned library ref contains the required implementation; report
+   an unavailable or unpublished companion change as a blocker.
+5. Validate using the quickstart's guidance and repository safety
+   instructions. Report anything that could not be verified.
 
 ## Completion
 

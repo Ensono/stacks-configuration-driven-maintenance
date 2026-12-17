@@ -23,19 +23,15 @@ would change the behavior or require access.
    and pipeline wiring. State intended files, sequence and validation before
    editing. Respect the engineer's requested scope; do not create commits or
    pull requests unless asked.
-3. Implement or guide each requested part using current repository patterns.
-   Keep checks passive, keep credentials out of code and output, and use
-   synthetic examples. Clearly identify any companion changes that remain.
+3. Implement or guide each requested part using the quickstart, current
+   repository patterns and safety instructions. Clearly identify any
+   companion changes that remain.
 4. Keep library and configuration changes in their respective repositories
    and describe separate commits or PRs when relevant. Verify that the
    pipeline's pinned library ref contains the required implementation before
    claiming the client can use it; an unpublished local change is not enough.
-5. Validate paths, configuration variants, check variants, stage targets and
-   environment mappings. Run `taskctl lint` in the configuration repository
-   if taskctl and Docker are available; the library has no repository-wide test
-   command. Run checks or pipelines against approved targets only, and verify
-   results and failure behavior when access permits. ADO work-item creation
-   is a separate write-capable integration requiring explicit authorization.
+5. Validate the combined change using the quickstart's guidance. Verify results
+   and failure behavior when access permits, and report any limitations.
 
 ## Completion
 
